@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Prison Management System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/css/tabler.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-fluid">
+    <header class="navbar navbar-dark p-3" style="background: #0b1120;">
+        <div class="container-xl d-flex justify-content-between">
+            <h1 class="navbar-brand">TIET Prison Management System</h1>
+            <div class="text-white small text-end">
+                <div>Shresth Vishwakarma</div>
+                <div class="text-muted">Roll: 1024030615 | Group 2C44</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-xl mt-4">
+        <div class="row align-items-center mb-4">
+            <div class="col">
+                <h2 class="page-title text-gradient-primary">Facility Operations Dashboard</h2>
+                <div class="text-muted">UCS310 - Database Management Systems</div>
+            </div>
+            <div class="col-auto">
+                <!-- UPDATED: Now triggers the Incident Modal -->
+                <button class="btn btn-warning me-2" data-bs-toggle="modal" data-bs-target="#modal-log-incident">Log Incident</button>
+                <button class="btn btn-purple me-2" data-bs-toggle="modal" data-bs-target="#modal-staff-shift">Update Shift</button>
+                <button class="btn btn-teal me-2" data-bs-toggle="modal" data-bs-target="#modal-add-visitor">+ Register Visitor</button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-admit-inmate">+ Admit New Inmate</button>
+            </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="row row-cards mb-4">
+            <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-status-top bg-green"></div><div class="card-body"><div class="subheader text-green">Active Inmates</div><div class="h1" id="stat-active">0</div></div></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-status-top bg-blue"></div><div class="card-body"><div class="subheader text-blue">Available Cells</div><div class="h1" id="stat-cells">0</div></div></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-status-top bg-purple"></div><div class="card-body"><div class="subheader text-purple">Staff On Duty</div><div class="h1" id="stat-staff">0</div></div></div></div>
+            <div class="col-sm-6 col-lg-3"><div class="card card-sm"><div class="card-status-top bg-red"></div><div class="card-body"><div class="subheader text-red">Logged Incidents</div><div class="h1" id="stat-incidents">0</div></div></div></div>
+        </div>
+
+        <!-- Tables -->
+        <div class="card mb-4">
+            <div class="card-header"><h3 class="card-title text-blue">Active Inmates Summary</h3></div>
+            <div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>ID</th><th>NAME</th><th>GENDER</th><th>CRIME TYPE</th><th>CELL & BLOCK</th><th>GUARD</th><th>SENTENCE</th><th>ACTIONS</th></tr></thead><tbody id="inmate-table-body"></tbody></table></div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header"><h3 class="card-title text-red">Recent Incident Report</h3></div>
+            <div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>ID</th><th>DATE</th><th>INMATE</th><th>REPORTED BY</th><th>DESCRIPTION</th></tr></thead><tbody id="incident-table-body"></tbody></table></div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6"><div class="card"><div class="card-status-top bg-purple"></div><div class="card-header"><h3 class="card-title text-purple">Duty Roster (STAFF)</h3></div><div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>ID</th><th>NAME</th><th>ROLE</th><th>SHIFT</th></tr></thead><tbody id="staff-table-body"></tbody></table></div></div></div>
+            <div class="col-md-6"><div class="card"><div class="card-status-top bg-teal"></div><div class="card-header"><h3 class="card-title text-teal">Approved Visitors</h3></div><div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>ID</th><th>NAME</th><th>RELATIONSHIP</th><th>STATUS</th></tr></thead><tbody id="visitor-table-body"></tbody></table></div></div></div>
+        </div>
+    </div>
+
+    <!-- Modal for Admission -->
+    <div class="modal modal-blur fade" id="modal-admit-inmate" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">New Admission</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-6"><label class="form-label">Inmate ID</label><input type="text" id="p_Inmate_ID" class="form-control" placeholder="I006"></div>
+                        <div class="col-6"><label class="form-label">Full Name</label><input type="text" id="p_Name" class="form-control" placeholder="Enter full name"></div>
+                        <div class="col-6"><label class="form-label">DOB</label><input type="date" id="p_DOB" class="form-control"></div>
+                        <div class="col-6"><label class="form-label">Gender</label>
+                            <select id="p_Gender" class="form-select">
+                                <option value="M">Male (M)</option>
+                                <option value="F">Female (F)</option>
+                            </select>
+                        </div>
+                        <div class="col-6"><label class="form-label">Date In</label><input type="date" id="p_Date_In" class="form-control"></div>
+                        <div class="col-6"><label class="form-label">Sentence (Months)</label><input type="number" id="p_Sentence_Months" class="form-control" placeholder="e.g. 24"></div>
+                        <div class="col-6"><label class="form-label">Crime ID</label><input type="text" id="p_Crime_ID" class="form-control" placeholder="CR001"></div>
+                        <div class="col-6"><label class="form-label">Cell No</label><input type="text" id="p_Cell_No" class="form-control" placeholder="C001"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-link" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" onclick="submitAdmission()">Admit Inmate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Visitor Registration -->
+    <div class="modal modal-blur fade" id="modal-add-visitor" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-teal">Register New Visitor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-6"><label class="form-label">Visitor ID</label><input type="text" id="v_Visitor_ID" class="form-control" placeholder="e.g. V006"></div>
+                        <div class="col-6"><label class="form-label">Full Name</label><input type="text" id="v_Name" class="form-control" placeholder="Enter full name"></div>
+                        <div class="col-6"><label class="form-label">Relationship</label><input type="text" id="v_Relationship" class="form-control" placeholder="e.g. Brother"></div>
+                        <div class="col-6"><label class="form-label">Contact Number</label><input type="text" id="v_Contact" class="form-control" placeholder="10-digit number"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-link" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-teal" onclick="submitVisitor()">Register Visitor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Staff Shift Update -->
+    <div class="modal modal-blur fade" id="modal-staff-shift" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-purple">Update Staff Shift</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Staff ID</label>
+                        <input type="text" id="s_update_id" class="form-control" placeholder="e.g. S001">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">New Shift Assignment</label>
+                        <select id="s_update_shift" class="form-select">
+                            <option value="Morning">Morning</option>
+                            <option value="Evening">Evening</option>
+                            <option value="Night">Night</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-link" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-purple" onclick="submitStaffShift()">Update Shift</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Modal for Logging Incidents -->
+    <div class="modal modal-blur fade" id="modal-log-incident" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-warning">Report Facility Incident</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-6"><label class="form-label">Incident ID</label><input type="text" id="inc_ID" class="form-control" placeholder="e.g. INC006"></div>
+                        <div class="col-6"><label class="form-label">Date</label><input type="date" id="inc_Date" class="form-control"></div>
+                        <div class="col-6"><label class="form-label">Involved Inmate ID</label><input type="text" id="inc_Inmate_ID" class="form-control" placeholder="e.g. I001"></div>
+                        <div class="col-6"><label class="form-label">Reporting Staff ID</label><input type="text" id="inc_Staff_ID" class="form-control" placeholder="e.g. S002"></div>
+                        <div class="col-12"><label class="form-label">Incident Description</label><textarea id="inc_Desc" class="form-control" rows="3" placeholder="Describe what happened..."></textarea></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-link" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-warning" onclick="submitIncident()">Submit Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/js/tabler.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

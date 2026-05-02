@@ -1,0 +1,136 @@
+/* ============================================================
+   PRISON MANAGEMENT SYSTEM - HIGH-CONTRAST UI THEME
+   ============================================================ */
+
+/* Global Reset & Brighter Text */
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    color: #f8fafc !important; /* Extremely bright off-white */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Typography Brighter Overrides */
+h1, h2, h3, .page-title {
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subheader {
+    color: #38bdf8 !important; /* Bright Sky Blue for category labels */
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.text-muted {
+    color: #94a3b8 !important; /* Light slate gray */
+}
+
+/* Card Styling */
+.card {
+    background-color: rgba(30, 41, 59, 0.7) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-radius: 12px !important;
+    color: #f1f5f9 !important;
+}
+
+.card-title {
+    color: #60a5fa !important; /* Vibrant Blue */
+}
+
+/* Stat Card Numbers */
+.h1 {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+/* Table Enhancements */
+.table {
+    color: #f1f5f9 !important; /* Ensures row text is visible */
+}
+
+.table thead th {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    color: #38bdf8 !important; /* Sky blue column headers */
+    font-weight: 600;
+    border-bottom: 2px solid #334155 !important;
+}
+
+.table tbody td {
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5) !important;
+    vertical-align: middle;
+}
+
+.font-weight-bold, .fw-bold {
+    color: #ffffff !important; /* Names and IDs in bright white */
+}
+
+/* Form & Input Visibility */
+.form-label {
+    color: #e2e8f0 !important;
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    background-color: #0f172a !important;
+    border: 1px solid #475569 !important;
+    color: #ffffff !important;
+    border-radius: 6px;
+}
+
+.form-control:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+}
+
+/* Modal Brighter UI */
+.modal-content {
+    background-color: #1e293b !important;
+    border: 1px solid #3b82f6 !important;
+    color: #f8fafc !important;
+}
+
+.modal-header {
+    border-bottom: 1px solid #334155 !important;
+}
+
+.modal-footer {
+    border-top: 1px solid #334155 !important;
+    background-color: #0f172a !important;
+}
+
+/* Custom Gradients */
+.text-gradient-primary {
+    background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Badge Glows */
+.badge {
+    font-weight: 600;
+    box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+.bg-azure-lt {
+    background-color: rgba(59, 130, 246, 0.2) !important;
+    color: #60a5fa !important;
+    border: 1px solid rgba(96, 165, 250, 0.4);
+}
+/* Fix for dark badges blending into the background */
+.bg-dark-lt {
+    background-color: rgba(148, 163, 184, 0.15) !important; /* Soft, transparent slate */
+    color: #f8fafc !important; /* Bright white text */
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+}
+
+.bg-secondary-lt {
+    background-color: rgba(203, 213, 225, 0.15) !important; 
+    color: #f1f5f9 !important; 
+    border: 1px solid rgba(203, 213, 225, 0.3) !important;
+}
